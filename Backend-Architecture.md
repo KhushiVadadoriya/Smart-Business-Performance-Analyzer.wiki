@@ -24,7 +24,7 @@ When a request is made from the frontend, it travels through the following layer
 1. **Router (`app/api` or `app/auth`)**: Validates incoming data using Pydantic schemas. It heavily utilizes FastAPI's `Depends` for dependency injection (e.g., extracting the database session or user token).
 2. **Security Gateway (`app/core/security.py`)**: For protected routes, `get_current_user` intercepts the request to validate the JWT token.
 3. **Service Layer (`app/services`)**: The router passes validated data to a service function. The service performs complex computations (like deciding if data is time-series or snapshot, running top-mover algorithms, etc).
-4. **Database (`app/database.py`)**: If data needs to be saved or fetched, the service uses the injected SQLAlchemy `Session`.
+4. **Database (`app/database.py`)**: The application uses **PostgreSQL** as its primary relational database. If data needs to be saved or fetched, the service uses the injected SQLAlchemy `Session` to interact with the Postgres database cleanly via ORM models.
 
 ## Dependency Injection
 FastAPI's dependency injection is a core pattern in this project.
